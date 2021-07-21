@@ -2,13 +2,15 @@
 
 1. Last ned [**IntelliJ IDEA**](https://www.jetbrains.com/idea). Selv om du kanskje ikke er fan av denne IDE'en, så er det Jetbrains som har laget både **IntelliJ** *og* **Kotlin** (programmeringsspråket som prosjektet er skrevet i). Dette gjør at **IntelliJ** har veldig mye god funksjonalitet for deg som skal skrive Kotlin-kode.
 
-2. *Klon* (last ned en kopi) repositoriet. Dette gjør du ved å kjøre `git clone git@github.com:echo-webkom/echo-web-backend` i terminalen. Du kan også bruke **IntelliJ** til å klone prosjektet, om du hater terminalen.
+2. *Klon* (last ned en kopi) repositoriet. Dette gjør du ved å kjøre `git clone git@github.com:echo-webkom/echo-web-backend` i terminalen. Du kan også bruke **IntelliJ** til å klone prosjektet, om du ikke er komfortabel med terminalen.
 
 3. Åpne prosjektet i **IntelliJ**.
 
 ### Jeg vil kjøre koden min. Hva gjør jeg???
 
-Siden vi bruker en database (**Postgres**) i dette prosjektet, holder det ikke å trykke på *Run*-knappen i **IntelliJ** for å starte opp serveren. Vi bruker **Docker** og **docker-compose** for å kjøre serveren og databasen samtidig.
+Siden serveren vår er avhengig av å kunne koble seg til en database (vi bruker [**PostgreSQL**](https://www.postgresql.org)) holder det ikke å trykke på *Run*-knappen i **IntelliJ** for å starte opp serveren.
+
+Vi bruker **Docker** og **docker-compose** for å kjøre serveren og databasen samtidig.
 
 1. Installer [**Docker**](https://docs.docker.com/get-docker) og [**docker-compose**](https://docs.docker.com/compose/install). Følg instruksene til ditt operativssystem.
 
@@ -23,6 +25,14 @@ F.eks.: `./test_scripts/submit_bedpres -p 8080 -s kul-bedpres-med-firma -o 40 -x
 Nok en gang bruker vi **Docker** og **docker-compose** for å kjøre testene sammen med databasen.
 
 Alt du trenger å gjøre er å skrive `./test` i terminalen.
+
+### Jeg vil sjekke at backend'en fungerer med frontend'en. Hva gjør jeg???
+
+Det er viktig at endringer vi gjør i koden på backend passer sammen med koden som kjører i frontend.
+Vi bruker [**Cypress**](https://www.cypress.io) for å simulere hele *stacken* (alle teknologiene vi bruker) vår, og kjøre tester.
+
+Om du skriver `./cypress` i terminalen, vil koden fra `master`-branchen i `echo-web-frontend` bli kjørt sammen med din kode.
+**Cypress** vil da kjøre diverse tester, som bl.a. prøve å melde seg på en bedpres.
 
 ## Git og Github
 
