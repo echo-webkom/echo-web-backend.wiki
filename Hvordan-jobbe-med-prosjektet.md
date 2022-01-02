@@ -18,7 +18,7 @@ Vi bruker **Docker** og **docker-compose** for å kjøre serveren og databasen s
 
 Til slutt burde du ha både serveren og database oppe å kjøre. Du kan bruke skriptene i `scripts` for å manuelt teste/sende requests til serveren.
 
-F.eks.: `./scripts/submit_happening -s kul-bedpres -o 40 -x webkom-passord -r 2021-09-01T12:20:37+02:00 -h BEDPRES`
+F.eks.: `./scripts/submit_happening -s kul-bedpres -x admin-passord -r 2021-09-01T12:20:37+02:00 -h BEDPRES -c mail@domene.no`
 
 ### Jeg vil kjøre testene. Hva gjør jeg???
 
@@ -29,9 +29,9 @@ Alt du trenger å gjøre er å skrive `./test -t kotest` i terminalen.
 ### Jeg vil sjekke at backend'en fungerer med frontend'en. Hva gjør jeg???
 
 Det er viktig at endringer vi gjør i koden på backend passer sammen med koden som kjører i frontend.
-Vi bruker [**Cypress**](https://www.cypress.io) for å simulere hele *stacken* (alle teknologiene vi bruker) vår, og kjøre tester.
+Vi bruker [**Cypress**](https://www.cypress.io) for å teste hele *stacken* (alle teknologiene vi bruker) vår samtidig, slik vanlige brukere gjør når de bruker nettsiden.
 
-Om du skriver `./test -t cypress -b master` i terminalen, vil koden fra `master`-branchen i [echo-web-frontend](https://github.com/echo-webkom/echo-web-frontend) bli kjørt sammen med din kode.
+Om du skriver `./scripts/test -t cypress -b master` i terminalen, vil koden fra `master`-branchen i [echo-web-frontend](https://github.com/echo-webkom/echo-web-frontend) bli kjørt sammen med din kode.
 **Cypress** vil da kjøre diverse tester, som bl.a. prøve å melde seg på en bedpres.
 
 ## Git og Github
